@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Form Latin — Unit II Comprehensive Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2A4A;
+    --blue: #2C4A7A;
+    --steel: #4A6A9A;
+    --parchment: #F0F4F8;
+    --cream: #F8FAFC;
+    --gold: #8A7040;
+    --light-gold: #C4A850;
+    --muted: #6A7A8A;
+    --correct: #1A5C2A;
+    --wrong: #7A1A1A;
+    --correct-bg: rgba(26,92,42,0.12);
+    --wrong-bg: rgba(122,26,26,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background-color: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(44,74,122,0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(138,112,64,0.06) 0%, transparent 50%);
+  }
+
+  header {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 3px solid var(--light-gold);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 25px,
+      rgba(196,168,80,0.03) 25px, rgba(196,168,80,0.03) 26px
+    );
+  }
+  header::after {
+    content: '✦ MEMORIA PRESS · SECOND EDITION · UNIT II ✦';
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--light-gold);
+    opacity: 0.6;
+    margin-bottom: 0.7rem;
+    position: relative;
+  }
+  header h1 { font-family: 'Cinzel', serif; font-size: clamp(1.6rem,5vw,2.6rem); font-weight: 900; color: var(--light-gold); position: relative; line-height: 1.2; }
+  header h1 span { color: var(--cream); font-weight: 400; }
+  header p { margin-top: 0.5rem; font-style: italic; color: rgba(248,250,252,0.7); font-size: 1rem; position: relative; }
+
+  #progress-bar-wrap { max-width: 600px; margin: 1rem auto 0; padding: 0 1rem; position: relative; }
+  #progress-label { display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--light-gold); margin-bottom: 0.3rem; }
+  #progress-bar { height: 4px; background: rgba(196,168,80,0.2); border-radius: 2px; overflow: hidden; }
+  #progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--light-gold)); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+
+  nav { background: var(--navy); display: flex; flex-wrap: wrap; gap: 0; justify-content: center; border-bottom: 2px solid var(--light-gold); }
+  nav button { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; padding: 0.7rem 0.9rem; border: none; background: transparent; color: rgba(196,168,80,0.6); cursor: pointer; transition: all 0.2s; border-bottom: 3px solid transparent; }
+  nav button:hover { color: var(--light-gold); background: rgba(196,168,80,0.05); }
+  nav button.active { color: var(--light-gold); border-bottom-color: var(--light-gold); background: rgba(196,168,80,0.08); }
+
+  main { max-width: 820px; margin: 2rem auto 4rem; padding: 0 1rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header { margin-bottom: 1.8rem; border-left: 4px solid var(--light-gold); padding-left: 1rem; }
+  .section-header h2 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--blue); font-weight: 700; }
+  .section-header p { font-style: italic; color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+
+  .quiz-card { background: white; border: 1px solid rgba(44,74,122,0.18); border-radius: 6px; padding: 1.4rem 1.6rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(26,42,74,0.06); }
+  .quiz-card .q-num { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--steel); margin-bottom: 0.4rem; }
+  .quiz-card .question { font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.9rem; line-height: 1.4; }
+  .quiz-card .question em { font-style: italic; color: var(--blue); }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+  @media(max-width:480px){ .options { grid-template-columns: 1fr; } }
+
+  .opt-btn { font-family: 'Crimson Pro', serif; font-size: 0.98rem; padding: 0.6rem 0.9rem; border: 1px solid rgba(44,74,122,0.25); background: var(--parchment); color: var(--navy); cursor: pointer; border-radius: 4px; text-align: left; transition: all 0.15s; line-height: 1.3; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(44,74,122,0.07); }
+  .opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback { margin-top: 0.8rem; padding: 0.6rem 0.9rem; border-radius: 4px; font-size: 0.92rem; display: none; line-height: 1.4; }
+  .feedback.correct-fb { background: var(--correct-bg); border-left: 3px solid var(--correct); color: var(--correct); display: block; }
+  .feedback.wrong-fb { background: var(--wrong-bg); border-left: 3px solid var(--wrong); color: var(--wrong); display: block; }
+
+  .ref-block { background: white; border: 1px solid rgba(44,74,122,0.15); border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; box-shadow: 0 1px 3px rgba(26,42,74,0.05); }
+  .ref-block h3 { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--blue); margin-bottom: 0.8rem; border-bottom: 1px solid rgba(44,74,122,0.15); padding-bottom: 0.4rem; }
+
+  table.rt { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  table.rt th { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--gold); padding: 0.4rem 0.6rem; border-bottom: 2px solid rgba(138,112,64,0.3); text-align: left; background: rgba(138,112,64,0.05); }
+  table.rt td { padding: 0.38rem 0.6rem; border-bottom: 1px solid rgba(44,74,122,0.08); color: var(--navy); }
+  table.rt tr:hover td { background: rgba(44,74,122,0.03); }
+  table.rt td.lat { font-style: italic; color: var(--blue); }
+  table.rt td.lbl { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--muted); font-style: normal; }
+  table.rt .th-row td { font-family: 'Cinzel', serif; font-size: 0.65rem; color: var(--gold); background: rgba(138,112,64,0.07); padding: 0.28rem 0.6rem; font-style: normal; border-bottom: 1px solid rgba(138,112,64,0.2); letter-spacing: 0.1em; }
+
+  .flashcard-wrap { perspective: 1000px; cursor: pointer; margin-bottom: 1.4rem; }
+  .flashcard { position: relative; width: 100%; min-height: 180px; transform-style: preserve-3d; transition: transform 0.5s ease; border-radius: 8px; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+  .card-front { background: var(--navy); border: 2px solid var(--light-gold); }
+  .card-back { background: var(--blue); border: 2px solid rgba(196,168,80,0.4); transform: rotateY(180deg); }
+  .card-label { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.25em; color: var(--light-gold); opacity: 0.7; margin-bottom: 0.6rem; }
+  .card-front .card-main { font-style: italic; font-size: clamp(1.1rem,4vw,1.6rem); color: var(--light-gold); font-weight: 600; line-height: 1.3; }
+  .card-back .card-main { font-size: clamp(1rem,3.5vw,1.4rem); color: var(--cream); font-weight: 600; line-height: 1.3; }
+  .card-hint { margin-top: 0.5rem; font-size: 0.78rem; color: rgba(196,168,80,0.6); font-style: italic; }
+
+  .card-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }
+  .card-nav button { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.5rem 1.1rem; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .card-nav button:hover { background: var(--blue); color: white; }
+  .card-counter { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--muted); }
+  .card-hint-text { text-align: center; font-size: 0.78rem; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; }
+
+  .score-banner { text-align: center; padding: 1.2rem; background: white; border: 2px solid var(--light-gold); border-radius: 6px; margin-bottom: 1.5rem; display: none; box-shadow: 0 2px 8px rgba(138,112,64,0.1); }
+  .score-banner.visible { display: block; }
+  .score-banner .score-big { font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 900; color: var(--blue); }
+  .score-banner p { color: var(--muted); margin-top: 0.3rem; font-style: italic; }
+
+  .btn-primary { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.15em; padding: 0.7rem 1.8rem; background: var(--blue); color: white; border: none; cursor: pointer; border-radius: 3px; font-weight: 700; transition: all 0.2s; display: block; margin: 1.5rem auto 0; }
+  .btn-primary:hover { background: var(--navy); transform: translateY(-1px); }
+
+  .divider { text-align: center; color: var(--light-gold); opacity: 0.5; font-size: 0.9rem; letter-spacing: 0.6em; margin: 1.4rem 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:520px){ .two-col { grid-template-columns: 1fr; } }
+
+  .deck-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .deck-info span { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+  .btn-shuffle { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.1em; padding: 0.28rem 0.75rem; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+  .btn-shuffle:hover { background: var(--blue); color: white; }
+
+  .translation-card { background: white; border: 1px solid rgba(44,74,122,0.18); border-radius: 6px; padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; box-shadow: 0 1px 4px rgba(26,42,74,0.06); }
+  .translation-card .latin-sentence { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--blue); margin-bottom: 1rem; font-style: italic; }
+  .translation-card .t-label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--steel); margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>First Form Latin <span>·</span> Unit II Review</h1>
+  <p>Perfect System · Irregular Principal Parts · Translation Workshop</p>
+  <div id="progress-bar-wrap">
+    <div id="progress-label"><span>PROGRESS</span><span id="progress-text">0 / 0 answered</span></div>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('ws1')">I · Grammar</button>
+  <button onclick="showSection('ws2')">II · Vocab</button>
+  <button onclick="showSection('ws3')">III · Perfect System</button>
+  <button onclick="showSection('ws4')">IV · Conjugations</button>
+  <button onclick="showSection('ws5')">V · Translation</button>
+  <button onclick="showSection('flash')">Flashcards</button>
+  <button onclick="showSection('final')">Final Quiz</button>
+</nav>
+
+<main>
+
+<!-- ══════════ I · GRAMMAR ══════════ -->
+<div id="ws1" class="section active">
+  <div class="section-header">
+    <h2>I · Word Study &amp; Grammar</h2>
+    <p>Based on Worksheet 1 — perfect system endings, principal parts, and grammar facts.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="ref-block">
+      <h3>PERFECT SYSTEM ENDINGS</h3>
+      <table class="rt">
+        <tr><th>PERSON</th><th>PERFECT</th><th>PLUPERF.</th><th>FUT. PERF.</th></tr>
+        <tr><td class="lbl">1S</td><td class="lat">-i</td><td class="lat">-eram</td><td class="lat">-ero</td></tr>
+        <tr><td class="lbl">2S</td><td class="lat">-isti</td><td class="lat">-eras</td><td class="lat">-eris</td></tr>
+        <tr><td class="lbl">3S</td><td class="lat">-it</td><td class="lat">-erat</td><td class="lat">-erit</td></tr>
+        <tr><td class="lbl">1P</td><td class="lat">-imus</td><td class="lat">-eramus</td><td class="lat">-erimus</td></tr>
+        <tr><td class="lbl">2P</td><td class="lat">-istis</td><td class="lat">-eratis</td><td class="lat">-eritis</td></tr>
+        <tr><td class="lbl">3P</td><td class="lat">-erunt</td><td class="lat">-erant</td><td class="lat">-erint</td></tr>
+      </table>
+    </div>
+    <div class="ref-block">
+      <h3>REGULAR PRINCIPAL PARTS — puto</h3>
+      <table class="rt">
+        <tr><th>PP</th><th>FORM</th><th>MEANING</th><th>ENDING</th></tr>
+        <tr><td class="lbl">1st</td><td class="lat">puto</td><td>I think</td><td class="lat">-o</td></tr>
+        <tr><td class="lbl">2nd</td><td class="lat">putare</td><td>to think</td><td class="lat">-are</td></tr>
+        <tr><td class="lbl">3rd</td><td class="lat">putavi</td><td>I thought</td><td class="lat">-avi</td></tr>
+        <tr><td class="lbl">4th</td><td class="lat">putatus</td><td>thought</td><td class="lat">-atus</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref-block">
+    <h3>HELPING VERBS BY TENSE</h3>
+    <table class="rt">
+      <tr><th>TENSE</th><th>ENGLISH HELPING VERBS</th></tr>
+      <tr><td class="lbl">Present</td><td>am, is, are, do, does</td></tr>
+      <tr><td class="lbl">Imperfect</td><td>was, were</td></tr>
+      <tr><td class="lbl">Future</td><td>will (shall)</td></tr>
+      <tr><td class="lbl">Perfect</td><td>have, has, did</td></tr>
+      <tr><td class="lbl">Pluperfect</td><td>had</td></tr>
+      <tr><td class="lbl">Future Perfect</td><td>will have</td></tr>
+    </table>
+  </div>
+
+  <div class="divider">· · · ·</div>
+  <div id="ws1-score-banner" class="score-banner">
+    <div class="score-big" id="ws1-score-text">0/0</div><p id="ws1-score-msg"></p>
+  </div>
+  <div id="ws1-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('ws1')">↺ Retry</button>
+</div>
+
+<!-- ══════════ II · VOCABULARY ══════════ -->
+<div id="ws2" class="section">
+  <div class="section-header">
+    <h2>II · Vocabulary</h2>
+    <p>Based on Worksheet 3 — 30 Unit II words including verbs and adverbs.</p>
+  </div>
+
+  <div class="ref-block">
+    <h3>REFERENCE — ALL 30 UNIT II WORDS</h3>
+    <div class="two-col">
+      <table class="rt">
+        <tr><th>ENGLISH</th><th>LATIN</th></tr>
+        <tr><td>to report</td><td class="lat">nūntio nuntiare</td></tr>
+        <tr><td>often</td><td class="lat">saepe</td></tr>
+        <tr><td>to attack</td><td class="lat">oppugno oppugnare</td></tr>
+        <tr><td>tomorrow</td><td class="lat">cras</td></tr>
+        <tr><td>not</td><td class="lat">non</td></tr>
+        <tr><td>to think</td><td class="lat">puto putare</td></tr>
+        <tr><td>today</td><td class="lat">hodie</td></tr>
+        <tr><td>to disturb</td><td class="lat">perturbo perturbare</td></tr>
+        <tr><td>then, at that time</td><td class="lat">tum</td></tr>
+        <tr><td>never</td><td class="lat">numquam</td></tr>
+        <tr><td>to delight</td><td class="lat">delecto delectare</td></tr>
+        <tr><td>to blame</td><td class="lat">culpo culpare</td></tr>
+        <tr><td>to fly</td><td class="lat">volo volare</td></tr>
+        <tr><td>to wait for, expect</td><td class="lat">exspecto exspectare</td></tr>
+        <tr><td>ever</td><td class="lat">umquam</td></tr>
+      </table>
+      <table class="rt">
+        <tr><th>ENGLISH</th><th>LATIN</th></tr>
+        <tr><td>to address</td><td class="lat">appello appellare</td></tr>
+        <tr><td>to hope</td><td class="lat">spero sperare</td></tr>
+        <tr><td>yesterday</td><td class="lat">heri</td></tr>
+        <tr><td>to hide</td><td class="lat">celo celare</td></tr>
+        <tr><td>to wound</td><td class="lat">vulnero vulnerare</td></tr>
+        <tr><td>to change</td><td class="lat">muto mutare</td></tr>
+        <tr><td>to accuse</td><td class="lat">accuso accusare</td></tr>
+        <tr><td>always</td><td class="lat">semper</td></tr>
+        <tr><td>now</td><td class="lat">nunc</td></tr>
+        <tr><td>to create</td><td class="lat">creo creare</td></tr>
+        <tr><td>to show, point out</td><td class="lat">demonstro demonstrare</td></tr>
+        <tr><td>to ask</td><td class="lat">rogo rogare</td></tr>
+        <tr><td>to deny</td><td class="lat">nego negare</td></tr>
+        <tr><td>to explore</td><td class="lat">exploro explorare</td></tr>
+        <tr><td>to doubt</td><td class="lat">dubito dubitare</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider">· · · ·</div>
+  <div id="ws2-score-banner" class="score-banner">
+    <div class="score-big" id="ws2-score-text">0/0</div><p id="ws2-score-msg"></p>
+  </div>
+  <div id="ws2-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('ws2')">↺ Retry</button>
+</div>
+
+<!-- ══════════ III · PERFECT SYSTEM ══════════ -->
+<div id="ws3" class="section">
+  <div class="section-header">
+    <h2>III · Perfect System</h2>
+    <p>Based on Worksheets 1 &amp; 2 — irregular principal parts and perfect stem identification.</p>
+  </div>
+
+  <div class="ref-block">
+    <h3>IRREGULAR PRINCIPAL PARTS &amp; PERFECT STEMS</h3>
+    <table class="rt">
+      <tr><th>1ST</th><th>2ND</th><th>3RD</th><th>4TH</th><th>PERFECT STEM</th></tr>
+      <tr><td class="lat">do</td><td class="lat">dare</td><td class="lat">dedi</td><td class="lat">datus</td><td class="lat">ded-</td></tr>
+      <tr><td class="lat">sum</td><td class="lat">esse</td><td class="lat">fui</td><td class="lat">futurus</td><td class="lat">fu-</td></tr>
+      <tr><td class="lat">sto</td><td class="lat">stare</td><td class="lat">steti</td><td class="lat">status</td><td class="lat">stet-</td></tr>
+      <tr><td class="lat">lavo</td><td class="lat">lavare</td><td class="lat">lavi</td><td class="lat">lautus</td><td class="lat">lav-</td></tr>
+      <tr><td class="lat">juvo</td><td class="lat">juvare</td><td class="lat">juvi</td><td class="lat">jutus</td><td class="lat">juv-</td></tr>
+    </table>
+  </div>
+
+  <div class="divider">· · · ·</div>
+  <div id="ws3-score-banner" class="score-banner">
+    <div class="score-big" id="ws3-score-text">0/0</div><p id="ws3-score-msg"></p>
+  </div>
+  <div id="ws3-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('ws3')">↺ Retry</button>
+</div>
+
+<!-- ══════════ IV · CONJUGATIONS ══════════ -->
+<div id="ws4" class="section">
+  <div class="section-header">
+    <h2>IV · Conjugations</h2>
+    <p>Based on Worksheet 4 — sum and creo in the perfect system.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="ref-block">
+      <h3>SUM — PERFECT SYSTEM</h3>
+      <table class="rt">
+        <tr><th>PERSON</th><th>SINGULAR</th><th>PLURAL</th></tr>
+        <tr class="th-row"><td colspan="3">PERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">fui</td><td class="lat">fuimus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">fuisti</td><td class="lat">fuistis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">fuit</td><td class="lat">fuerunt</td></tr>
+        <tr class="th-row"><td colspan="3">PLUPERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">fueram</td><td class="lat">fueramus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">fueras</td><td class="lat">fueratis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">fuerat</td><td class="lat">fuerant</td></tr>
+        <tr class="th-row"><td colspan="3">FUTURE PERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">fuero</td><td class="lat">fuerimus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">fueris</td><td class="lat">fueritis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">fuerit</td><td class="lat">fuerint</td></tr>
+      </table>
+    </div>
+    <div class="ref-block">
+      <h3>CREO — PERFECT SYSTEM</h3>
+      <table class="rt">
+        <tr><th>PERSON</th><th>SINGULAR</th><th>PLURAL</th></tr>
+        <tr class="th-row"><td colspan="3">PERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">creavi</td><td class="lat">creavimus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">creavisti</td><td class="lat">creavistis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">creavit</td><td class="lat">creaverunt</td></tr>
+        <tr class="th-row"><td colspan="3">PLUPERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">creaveram</td><td class="lat">creaveramus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">creaveras</td><td class="lat">creaveratis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">creaverat</td><td class="lat">creaverant</td></tr>
+        <tr class="th-row"><td colspan="3">FUTURE PERFECT</td></tr>
+        <tr><td class="lbl">1</td><td class="lat">creavero</td><td class="lat">creaverimus</td></tr>
+        <tr><td class="lbl">2</td><td class="lat">creaveris</td><td class="lat">creaveritis</td></tr>
+        <tr><td class="lbl">3</td><td class="lat">creaverit</td><td class="lat">creaverint</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider">· · · ·</div>
+  <div id="ws4-score-banner" class="score-banner">
+    <div class="score-big" id="ws4-score-text">0/0</div><p id="ws4-score-msg"></p>
+  </div>
+  <div id="ws4-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('ws4')">↺ Retry</button>
+</div>
+
+<!-- ══════════ V · TRANSLATION ══════════ -->
+<div id="ws5" class="section">
+  <div class="section-header">
+    <h2>V · Translation Workshop</h2>
+    <p>Based on Worksheets 5 &amp; 6 — form drill translations and sentence analysis.</p>
+  </div>
+
+  <div class="ref-block">
+    <h3>TRANSLATION WORKSHOP — SENTENCE ANALYSIS</h3>
+    <table class="rt">
+      <tr><th>LATIN SENTENCE</th><th>TRANSLATION</th><th>PATTERN</th></tr>
+      <tr><td class="lat">Volare numquam amavimus.</td><td>We have never liked to fly.</td><td>#2a</td></tr>
+      <tr><td class="lat">Oppugnabis cras.</td><td>You will attack tomorrow.</td><td>#1a</td></tr>
+      <tr><td class="lat">Heri nuntiabam.</td><td>Yesterday I was reporting.</td><td>#1a</td></tr>
+      <tr><td class="lat">Celare tum speraverant.</td><td>They had hoped to hide then.</td><td>#2</td></tr>
+    </table>
+  </div>
+
+  <div class="divider">· · · ·</div>
+  <div id="ws5-score-banner" class="score-banner">
+    <div class="score-big" id="ws5-score-text">0/0</div><p id="ws5-score-msg"></p>
+  </div>
+  <div id="ws5-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('ws5')">↺ Retry</button>
+</div>
+
+<!-- ══════════ FLASHCARDS ══════════ -->
+<div id="flash" class="section">
+  <div class="section-header">
+    <h2>Flashcards</h2>
+    <p>All 30 Unit II words — tap to flip.</p>
+  </div>
+  <div class="deck-info">
+    <span>English → Latin</span>
+    <button class="btn-shuffle" onclick="shuffleCards()">⇌ Shuffle</button>
+  </div>
+  <p class="card-hint-text">Tap card to flip · Use arrows to navigate</p>
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front">
+        <div class="card-label">ENGLISH</div>
+        <div class="card-main" id="card-front-text">to report</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">LATIN</div>
+        <div class="card-main" id="card-back-text">nūntio nuntiare</div>
+        <div class="card-hint" id="card-hint-text">1st conjugation verb</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button onclick="prevCard()">← PREV</button>
+    <span class="card-counter" id="card-counter">1 / 30</span>
+    <button onclick="nextCard()">NEXT →</button>
+  </div>
+</div>
+
+<!-- ══════════ FINAL QUIZ ══════════ -->
+<div id="final" class="section">
+  <div class="section-header">
+    <h2>Final Quiz — Unit II</h2>
+    <p>Comprehensive mixed review of all Unit II material.</p>
+  </div>
+  <div id="final-score-banner" class="score-banner">
+    <div class="score-big" id="final-score-text">0/0</div><p id="final-score-msg"></p>
+  </div>
+  <div id="final-quiz-container"></div>
+  <button class="btn-primary" onclick="resetSection('final')">↺ Retry</button>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════
+
+const ws1Questions = [
+  { q:"Sum is a ___ verb that shows existence or being, not action.", a:"linking", opts:["linking","action","irregular","regular"] },
+  { q:"The three tenses of the present system are:", a:"present, imperfect, future", opts:["present, imperfect, future","present, perfect, future","perfect, pluperfect, future perfect","present, future, future perfect"] },
+  { q:"The three tenses of the perfect system are:", a:"perfect, pluperfect, future perfect", opts:["perfect, pluperfect, future perfect","present, perfect, future","imperfect, perfect, pluperfect","present, imperfect, future"] },
+  { q:"How do you find the present stem?", a:"Drop the -re from the 2nd principal part", opts:["Drop the -re from the 2nd principal part","Drop the -i from the 3rd principal part","Drop the -o from the 1st principal part","Drop the -atus from the 4th principal part"] },
+  { q:"How do you find the perfect stem?", a:"Drop the -i from the 3rd principal part", opts:["Drop the -i from the 3rd principal part","Drop the -re from the 2nd principal part","Drop the -o from the 1st principal part","Add -av to the present stem"] },
+  { q:"Three translations for 'rogaverunt' are:", a:"they asked, they did ask, they have asked", opts:["they asked, they did ask, they have asked","they ask, they are asking, they do ask","they will ask, they will have asked, they had asked","they were asking, they asked, they will ask"] },
+  { q:"Three translations for 'rogant' are:", a:"they ask, they are asking, they do ask", opts:["they ask, they are asking, they do ask","they asked, they did ask, they have asked","they will ask, they are asking, they had asked","they were asking, they asked, they have asked"] },
+  { q:"Which vocabulary words have double letters?", a:"accuso, appello, oppugno", opts:["accuso, appello, oppugno","creo, delecto, culpo","spero, nego, volo","puto, muto, rogo"] },
+  { q:"The perfect tense ending for 1st person singular is:", a:"-i", opts:["-i","-avi","-isti","-imus"] },
+  { q:"The perfect tense ending for 3rd person plural is:", a:"-erunt", opts:["-erunt","-unt","-erint","-erant"] },
+  { q:"The pluperfect tense ending for 1st person singular is:", a:"-eram", opts:["-eram","-ero","-i","-eram"] },
+  { q:"The future perfect tense ending for 3rd person singular is:", a:"-erit", opts:["-erit","-it","-erat","-erint"] },
+  { q:"The English helping verb for the pluperfect tense is:", a:"had", opts:["had","have, has, did","will have","was, were"] },
+  { q:"The English helping verb for the future perfect tense is:", a:"will have", opts:["will have","will","had","have, has"] },
+  { q:"The English helping verbs for the perfect tense are:", a:"have, has, did", opts:["have, has, did","had","will have","was, were"] },
+  { q:"The regular 3rd principal part ending for 1st conjugation verbs is:", a:"-avi", opts:["-avi","-ivi","-ui","-i"] },
+  { q:"The regular 4th principal part ending for 1st conjugation verbs is:", a:"-atus", opts:["-atus","-itus","-us","-tus"] },
+];
+
+const ws2Questions = [
+  { q:"to report", a:"nūntio nuntiare", opts:["nūntio nuntiare","rogo rogare","nego negare","demonstro demonstrare"] },
+  { q:"often", a:"saepe", opts:["saepe","semper","numquam","umquam"] },
+  { q:"to attack", a:"oppugno oppugnare", opts:["oppugno oppugnare","pugno pugnare","perturbo perturbare","accuso accusare"] },
+  { q:"tomorrow", a:"cras", opts:["cras","heri","hodie","tum"] },
+  { q:"not", a:"non", opts:["non","numquam","nunc","neg-"] },
+  { q:"to think", a:"puto putare", opts:["puto putare","spero sperare","dubito dubitare","creo creare"] },
+  { q:"today", a:"hodie", opts:["hodie","heri","cras","tum"] },
+  { q:"to disturb", a:"perturbo perturbare", opts:["perturbo perturbare","oppugno oppugnare","accuso accusare","culpo culpare"] },
+  { q:"then, at that time", a:"tum", opts:["tum","nunc","hodie","heri"] },
+  { q:"never", a:"numquam", opts:["numquam","umquam","semper","saepe"] },
+  { q:"to delight", a:"delecto delectare", opts:["delecto delectare","culpo culpare","volo volare","muto mutare"] },
+  { q:"to blame", a:"culpo culpare", opts:["culpo culpare","accuso accusare","nego negare","rogo rogare"] },
+  { q:"to fly", a:"volo volare", opts:["volo volare","exspecto exspectare","spero sperare","celo celare"] },
+  { q:"to wait for, expect", a:"exspecto exspectare", opts:["exspecto exspectare","spero sperare","dubito dubitare","volo volare"] },
+  { q:"ever", a:"umquam", opts:["umquam","numquam","semper","saepe"] },
+  { q:"to address", a:"appello appellare", opts:["appello appellare","rogo rogare","voco vocare","saluto salutare"] },
+  { q:"to hope", a:"spero sperare", opts:["spero sperare","puto putare","dubito dubitare","creo creare"] },
+  { q:"yesterday", a:"heri", opts:["heri","hodie","cras","tum"] },
+  { q:"to hide", a:"celo celare", opts:["celo celare","volo volare","muto mutare","culpo culpare"] },
+  { q:"to wound", a:"vulnero vulnerare", opts:["vulnero vulnerare","accuso accusare","perturbo perturbare","culpo culpare"] },
+  { q:"to change", a:"muto mutare", opts:["muto mutare","celo celare","nego negare","creo creare"] },
+  { q:"to accuse", a:"accuso accusare", opts:["accuso accusare","culpo culpare","oppugno oppugnare","rogo rogare"] },
+  { q:"always", a:"semper", opts:["semper","saepe","numquam","umquam"] },
+  { q:"now", a:"nunc", opts:["nunc","tum","hodie","heri"] },
+  { q:"to create", a:"creo creare", opts:["creo creare","spero sperare","puto putare","dubito dubitare"] },
+  { q:"to show, point out", a:"demonstro demonstrare", opts:["demonstro demonstrare","nūntio nuntiare","rogo rogare","appello appellare"] },
+  { q:"to ask", a:"rogo rogare", opts:["rogo rogare","oro orare","puto putare","nego negare"] },
+  { q:"to deny", a:"nego negare", opts:["nego negare","culpo culpare","rogo rogare","dubito dubitare"] },
+  { q:"to explore", a:"exploro explorare", opts:["exploro explorare","exspecto exspectare","spero sperare","volo volare"] },
+  { q:"to doubt", a:"dubito dubitare", opts:["dubito dubitare","puto putare","spero sperare","creo creare"] },
+];
+
+const ws3Questions = [
+  { q:"What is the perfect stem of 'do dare dedi datus'?", a:"ded-", opts:["ded-","da-","ded","dat-"] },
+  { q:"What is the perfect stem of 'sum esse fui futurus'?", a:"fu-", opts:["fu-","fui-","fue-","es-"] },
+  { q:"What is the perfect stem of 'sto stare steti status'?", a:"stet-", opts:["stet-","sta-","ste-","stat-"] },
+  { q:"What is the perfect stem of 'lavo lavare lavi lautus'?", a:"lav-", opts:["lav-","lau-","lavi-","la-"] },
+  { q:"What is the perfect stem of 'juvo juvare juvi jutus'?", a:"juv-", opts:["juv-","ju-","jut-","juvi-"] },
+  { q:"The 3rd principal part of 'do dare' is:", a:"dedi", opts:["dedi","davi","divi","di"] },
+  { q:"The 3rd principal part of 'sto stare' is:", a:"steti", opts:["steti","stavi","stedi","sti"] },
+  { q:"The 3rd principal part of 'lavo lavare' is:", a:"lavi", opts:["lavi","lavavi","lauti","lavedi"] },
+  { q:"The 4th principal part of 'sum esse fui' is:", a:"futurus", opts:["futurus","status","futus","fustus"] },
+  { q:"To find the perfect stem you:", a:"take the 3rd principal part and drop the -i", opts:["take the 3rd principal part and drop the -i","take the 2nd principal part and drop the -re","add -av to the present stem","take the 1st principal part and drop the -o"] },
+  { q:"Which verb has the irregular perfect stem 'stet-'?", a:"sto stare", opts:["sto stare","sum esse","do dare","lavo lavare"] },
+  { q:"Which verb has the irregular 4th principal part 'futurus'?", a:"sum esse", opts:["sum esse","sto stare","do dare","juvo juvare"] },
+];
+
+const ws4Questions = [
+  // sum perfect system
+  { q:"Translate: 'fui'", a:"I have been", opts:["I have been","I had been","I will have been","I was"] },
+  { q:"Translate: 'fuimus'", a:"we have been", opts:["we have been","we had been","we will have been","we were"] },
+  { q:"Translate: 'fuisti'", a:"you have been", opts:["you have been","you had been","you will have been","you were"] },
+  { q:"Translate: 'fuit'", a:"hsi has been", opts:["hsi has been","hsi had been","hsi will have been","hsi was"] },
+  { q:"Translate: 'fuerunt'", a:"they have been", opts:["they have been","they had been","they will have been","they were"] },
+  { q:"Translate: 'fueram'", a:"I had been", opts:["I had been","I have been","I will have been","I was"] },
+  { q:"Translate: 'fuerant'", a:"they had been", opts:["they had been","they have been","they will have been","they were"] },
+  { q:"Translate: 'fuero'", a:"I will have been", opts:["I will have been","I have been","I had been","I will be"] },
+  { q:"Translate: 'fuerint'", a:"they will have been", opts:["they will have been","they have been","they had been","they will be"] },
+  // creo perfect system
+  { q:"Translate: 'creavi'", a:"I have created", opts:["I have created","I had created","I will have created","I created"] },
+  { q:"Translate: 'creavit'", a:"hsi has created", opts:["hsi has created","hsi had created","hsi will have created","hsi created"] },
+  { q:"Translate: 'creaverat'", a:"hsi had created", opts:["hsi had created","hsi has created","hsi will have created","hsi was creating"] },
+  { q:"Translate: 'creaverimus'", a:"we will have created", opts:["we will have created","we have created","we had created","we will create"] },
+  { q:"What is the 1st person plural perfect of creo?", a:"creavimus", opts:["creavimus","creamus","creaveramus","creabimus"] },
+  { q:"What is the 3rd person plural pluperfect of creo?", a:"creaverant", opts:["creaverant","creaverunt","creaverint","creaveratis"] },
+];
+
+const ws5Questions = [
+  // Form drill translations from Worksheet 5
+  { q:"Translate: 'he will have shown'", a:"demonstraverit", opts:["demonstraverit","demonstravit","demonstraverat","demonstraverunt"] },
+  { q:"Translate: 'they had reported'", a:"nuntiaverant", opts:["nuntiaverant","nuntiaverunt","nuntiaverint","nuntiaverant"] },
+  { q:"Translate: 'you all had delighted'", a:"delectaveratis", opts:["delectaveratis","delectavistis","delectaveritis","delectaverunt"] },
+  { q:"Translate: 'you all have changed'", a:"mutavistis", opts:["mutavistis","mutaveratis","mutaveritis","mutaverunt"] },
+  { q:"Translate: 'you will have denied'", a:"negaveris", opts:["negaveris","negavisti","negaverit","negaveritis"] },
+  { q:"Translate: 'I had explored'", a:"exploraveram", opts:["exploraveram","exploravi","exploravero","exploraverant"] },
+  { q:"Translate: 'we had washed'", a:"laveramus", opts:["laveramus","lavimus","laverimus","laverunt"] },
+  { q:"Translate: 'you expected'", a:"exspectavisti", opts:["exspectavisti","exspectaveras","exspectaveris","exspectaverunt"] },
+  { q:"Translate: 'they will have addressed'", a:"appelláverint", opts:["appelláverint","appellaverunt","appellaverant","appellaveritis"] },
+  { q:"Translate: 'they doubted'", a:"dubitaverunt", opts:["dubitaverunt","dubitaverant","dubitaverint","dubitavistis"] },
+  // Translation workshop
+  { q:"Translate: 'Volare numquam amavimus.'", a:"We have never liked to fly.", opts:["We have never liked to fly.","We never flew.","We will never like to fly.","We had never liked to fly."] },
+  { q:"Translate: 'Oppugnabis cras.'", a:"You will attack tomorrow.", opts:["You will attack tomorrow.","You attacked yesterday.","You are attacking today.","You had attacked tomorrow."] },
+  { q:"Translate: 'Heri nuntiabam.'", a:"Yesterday I was reporting.", opts:["Yesterday I was reporting.","Yesterday I reported.","Today I am reporting.","Yesterday I will report."] },
+  { q:"Translate: 'Celare tum speraverant.'", a:"They had hoped to hide then.", opts:["They had hoped to hide then.","They hoped to hide then.","They will hope to hide then.","They have hoped to hide then."] },
+  { q:"In 'Oppugnabis cras,' what does 'cras' modify?", a:"oppugnabit", opts:["oppugnabit","oppugnabis","cras","you"] },
+  { q:"In 'Heri nuntiabam,' the English subject is:", a:"I (understood from nuntiabam)", opts:["I (understood from nuntiabam)","heri","we","the verb"] },
+  { q:"'Volare numquam amavimus' follows Sentence Pattern:", a:"#2a", opts:["#2a","#1a","#1b","#2b"] },
+  { q:"'Heri nuntiabam' follows Sentence Pattern:", a:"#1a", opts:["#1a","#2a","#1b","#2b"] },
+];
+
+const flashcardsData = [
+  { eng:"to report", lat:"nūntio nuntiare", hint:"verb" },
+  { eng:"often", lat:"saepe", hint:"adverb" },
+  { eng:"to attack", lat:"oppugno oppugnare", hint:"verb — double letters!" },
+  { eng:"tomorrow", lat:"cras", hint:"adverb" },
+  { eng:"not", lat:"non", hint:"adverb" },
+  { eng:"to think", lat:"puto putare", hint:"verb" },
+  { eng:"today", lat:"hodie", hint:"adverb" },
+  { eng:"to disturb", lat:"perturbo perturbare", hint:"verb" },
+  { eng:"then, at that time", lat:"tum", hint:"adverb" },
+  { eng:"never", lat:"numquam", hint:"adverb" },
+  { eng:"to delight", lat:"delecto delectare", hint:"verb" },
+  { eng:"to blame", lat:"culpo culpare", hint:"verb" },
+  { eng:"to fly", lat:"volo volare", hint:"verb" },
+  { eng:"to wait for, expect", lat:"exspecto exspectare", hint:"verb" },
+  { eng:"ever", lat:"umquam", hint:"adverb" },
+  { eng:"to address", lat:"appello appellare", hint:"verb — double letters!" },
+  { eng:"to hope", lat:"spero sperare", hint:"verb" },
+  { eng:"yesterday", lat:"heri", hint:"adverb" },
+  { eng:"to hide", lat:"celo celare", hint:"verb" },
+  { eng:"to wound", lat:"vulnero vulnerare", hint:"verb" },
+  { eng:"to change", lat:"muto mutare", hint:"verb" },
+  { eng:"to accuse", lat:"accuso accusare", hint:"verb — double letters!" },
+  { eng:"always", lat:"semper", hint:"adverb" },
+  { eng:"now", lat:"nunc", hint:"adverb" },
+  { eng:"to create", lat:"creo creare", hint:"verb" },
+  { eng:"to show, point out", lat:"demonstro demonstrare", hint:"verb" },
+  { eng:"to ask", lat:"rogo rogare", hint:"verb" },
+  { eng:"to deny", lat:"nego negare", hint:"verb" },
+  { eng:"to explore", lat:"exploro explorare", hint:"verb" },
+  { eng:"to doubt", lat:"dubito dubitare", hint:"verb" },
+];
+
+const finalQuestions = [
+  { q:"How do you find the present stem of a verb?", a:"Drop -re from the 2nd principal part", opts:["Drop -re from the 2nd principal part","Drop -i from the 3rd principal part","Drop -o from the 1st principal part","Add -av to the stem"] },
+  { q:"How do you find the perfect stem?", a:"Drop -i from the 3rd principal part", opts:["Drop -i from the 3rd principal part","Drop -re from the 2nd principal part","Drop -o from the 1st principal part","Drop -atus from the 4th principal part"] },
+  { q:"The Latin for 'to create' is:", a:"creo creare", opts:["creo creare","culpo culpare","celo celare","exspecto exspectare"] },
+  { q:"The Latin for 'to fly' is:", a:"volo volare", opts:["volo volare","spero sperare","puto putare","dubito dubitare"] },
+  { q:"The Latin for 'yesterday' is:", a:"heri", opts:["heri","hodie","cras","tum"] },
+  { q:"The Latin for 'never' is:", a:"numquam", opts:["numquam","umquam","semper","saepe"] },
+  { q:"Translate: 'fui'", a:"I have been", opts:["I have been","I had been","I will have been","I was"] },
+  { q:"Translate: 'fuerant'", a:"they had been", opts:["they had been","they have been","they will have been","they were"] },
+  { q:"Translate: 'creaverit'", a:"hsi will have created", opts:["hsi will have created","hsi has created","hsi had created","hsi created"] },
+  { q:"Translate: 'we had washed'", a:"laveramus", opts:["laveramus","lavimus","laverimus","lavistis"] },
+  { q:"Translate: 'Volare numquam amavimus.'", a:"We have never liked to fly.", opts:["We have never liked to fly.","We never flew.","We will never fly.","We had never liked to fly."] },
+  { q:"Translate: 'Celare tum speraverant.'", a:"They had hoped to hide then.", opts:["They had hoped to hide then.","They hoped to hide then.","They will hope to hide.","They have hoped to hide."] },
+  { q:"The vocabulary words with double letters are:", a:"accuso, appello, oppugno", opts:["accuso, appello, oppugno","creo, delecto, culpo","spero, nego, volo","puto, muto, rogo"] },
+  { q:"The English helping verb for the pluperfect is:", a:"had", opts:["had","have/has/did","will have","was/were"] },
+  { q:"The perfect stem of 'sum esse fui futurus' is:", a:"fu-", opts:["fu-","fui-","es-","esse-"] },
+  { q:"Three translations for 'rogaverunt' include:", a:"they asked, they did ask, they have asked", opts:["they asked, they did ask, they have asked","they ask, they are asking, they do ask","they will ask, they will have asked, they had asked","they were asking, they asked, they will ask"] },
+  { q:"What is the 3rd person plural perfect of creo?", a:"creaverunt", opts:["creaverunt","creaverant","creaverint","creavistis"] },
+  { q:"'Oppugnabis cras' translates as:", a:"You will attack tomorrow.", opts:["You will attack tomorrow.","You attacked yesterday.","You are attacking today.","You have attacked."] },
+];
+
+// ═══════════════════════════════════════════
+//  STATE & ENGINE
+// ═══════════════════════════════════════════
+const stateData = {
+  ws1:   { questions: shuffle([...ws1Questions]),   answered: 0, correct: 0 },
+  ws2:   { questions: shuffle([...ws2Questions]),   answered: 0, correct: 0 },
+  ws3:   { questions: shuffle([...ws3Questions]),   answered: 0, correct: 0 },
+  ws4:   { questions: shuffle([...ws4Questions]),   answered: 0, correct: 0 },
+  ws5:   { questions: shuffle([...ws5Questions]),   answered: 0, correct: 0 },
+  final: { questions: shuffle([...finalQuestions]), answered: 0, correct: 0 },
+};
+
+let cardIndex = 0;
+let cardOrder = [...flashcardsData.keys()];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['ws1','ws2','ws3','ws4','ws5','flash','final'];
+  document.querySelectorAll('nav button')[ids.indexOf(id)].classList.add('active');
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = Object.values(stateData).reduce((s,v) => s + v.questions.length, 0);
+  const answered = Object.values(stateData).reduce((s,v) => s + v.answered, 0);
+  const pct = total ? (answered / total * 100).toFixed(0) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = answered + ' / ' + total + ' answered';
+}
+
+function buildQuiz(containerId, questions, stateKey, scoreBannerId, scoreTextId, scoreMsgId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const opts = shuffle([...q.opts]);
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = stateKey + '-q-' + i;
+    card.innerHTML = `
+      <div class="q-num">QUESTION ${i+1} OF ${questions.length}</div>
+      <div class="question">${q.q}</div>
+      <div class="options">
+        ${opts.map(o => `<button class="opt-btn" onclick="checkAnswer(this,'${stateKey}',${i},'${q.a.replace(/'/g,"\\'")}','${scoreBannerId}','${scoreTextId}','${scoreMsgId}')">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="${stateKey}-fb-${i}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(btn, stateKey, qIdx, correct, bannerId, scoreTextId, scoreMsgId) {
+  const card = document.getElementById(stateKey + '-q-' + qIdx);
+  if (card.dataset.answered) return;
+  card.dataset.answered = '1';
+  const chosen = btn.textContent;
+  const fb = document.getElementById(stateKey + '-fb-' + qIdx);
+  card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = true; if (b.textContent === correct) b.classList.add('correct'); });
+  stateData[stateKey].answered++;
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback correct-fb';
+    stateData[stateKey].correct++;
+  } else {
+    btn.classList.add('wrong');
+    fb.innerHTML = `✗ The correct answer is: <strong>${correct}</strong>`;
+    fb.className = 'feedback wrong-fb';
+  }
+  const allDone = [...document.querySelectorAll('[id^="' + stateKey + '-q-"]')].every(c => c.dataset.answered);
+  if (allDone) showScore(bannerId, scoreTextId, scoreMsgId, stateData[stateKey].correct, stateData[stateKey].questions.length);
+  updateProgress();
+}
+
+function showScore(bannerId, scoreTextId, scoreMsgId, correct, total) {
+  const pct = Math.round(correct / total * 100);
+  document.getElementById(scoreTextId).textContent = correct + ' / ' + total;
+  let msg = pct >= 90 ? '🏆 Optime! Excellent!' : pct >= 75 ? '👍 Bene! Good work!' : pct >= 60 ? '📖 Keep reviewing!' : '💪 Repetitio est māter studiōrum!';
+  document.getElementById(scoreMsgId).textContent = msg + ' (' + pct + '%)';
+  const banner = document.getElementById(bannerId);
+  banner.classList.add('visible');
+  banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetSection(section) {
+  const map = {
+    ws1:   [ws1Questions,   'ws1',   'ws1-score-banner',   'ws1-score-text',   'ws1-score-msg'],
+    ws2:   [ws2Questions,   'ws2',   'ws2-score-banner',   'ws2-score-text',   'ws2-score-msg'],
+    ws3:   [ws3Questions,   'ws3',   'ws3-score-banner',   'ws3-score-text',   'ws3-score-msg'],
+    ws4:   [ws4Questions,   'ws4',   'ws4-score-banner',   'ws4-score-text',   'ws4-score-msg'],
+    ws5:   [ws5Questions,   'ws5',   'ws5-score-banner',   'ws5-score-text',   'ws5-score-msg'],
+    final: [finalQuestions, 'final', 'final-score-banner', 'final-score-text', 'final-score-msg'],
+  };
+  if (!map[section]) return;
+  const [src, key, bid, btxt, bmsg] = map[section];
+  stateData[key] = { questions: shuffle([...src]), answered: 0, correct: 0 };
+  buildQuiz(key + '-quiz-container', stateData[key].questions, key, bid, btxt, bmsg);
+  document.getElementById(bid).classList.remove('visible');
+  updateProgress();
+}
+
+function renderCard() {
+  const c = flashcardsData[cardOrder[cardIndex]];
+  document.getElementById('card-front-text').textContent = c.eng;
+  document.getElementById('card-back-text').textContent = c.lat;
+  document.getElementById('card-hint-text').textContent = c.hint;
+  document.getElementById('card-counter').textContent = (cardIndex + 1) + ' / ' + flashcardsData.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { cardIndex = (cardIndex + 1) % flashcardsData.length; renderCard(); }
+function prevCard() { cardIndex = (cardIndex - 1 + flashcardsData.length) % flashcardsData.length; renderCard(); }
+function shuffleCards() { shuffle(cardOrder); cardIndex = 0; renderCard(); }
+
+// INIT
+buildQuiz('ws1-quiz-container',   stateData.ws1.questions,   'ws1',   'ws1-score-banner',   'ws1-score-text',   'ws1-score-msg');
+buildQuiz('ws2-quiz-container',   stateData.ws2.questions,   'ws2',   'ws2-score-banner',   'ws2-score-text',   'ws2-score-msg');
+buildQuiz('ws3-quiz-container',   stateData.ws3.questions,   'ws3',   'ws3-score-banner',   'ws3-score-text',   'ws3-score-msg');
+buildQuiz('ws4-quiz-container',   stateData.ws4.questions,   'ws4',   'ws4-score-banner',   'ws4-score-text',   'ws4-score-msg');
+buildQuiz('ws5-quiz-container',   stateData.ws5.questions,   'ws5',   'ws5-score-banner',   'ws5-score-text',   'ws5-score-msg');
+buildQuiz('final-quiz-container', stateData.final.questions, 'final', 'final-score-banner', 'final-score-text', 'final-score-msg');
+renderCard();
+updateProgress();
+</script>
+</body>
+</html>
